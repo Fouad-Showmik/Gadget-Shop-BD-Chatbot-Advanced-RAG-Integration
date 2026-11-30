@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic-settings
+python-dotenv
+openai
+qdrant-client>=1.16.0
+upstash-redis
+pymupdf
+tiktoken
+cohere
