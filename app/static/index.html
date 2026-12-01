@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gadget Shop BD</title>
+
+    <link rel="stylesheet" href="/static/css/styles.css">
+
+</head>
+
+<body>
+
+    <main class="chat-container">
+
+        <header class="chat-header">
+
+            <div>
+                <h1>Gadget Shop BD</h1>
+
+                <p>AI Customer Support Assistant</p>
+            </div>
+
+            <button id="new-chat">
+                New Chat
+            </button>
+
+        </header>
+
+        <section id="messages" class="messages">
+
+            <div class="message bot">
+
+                Welcome to Gadget Shop BD!
+
+                Ask me about our product policies,
+                returns, exchanges and warranty procedures.
+
+            </div>
+
+        </section>
+
+        <section id="sources" class="sources"></section>
+
+        <form id="chat-form">
+
+            <input id="message-input" type="text" maxlength="2000" placeholder="Ask your question..." autocomplete="off"
+                required>
+
+            <button id="send-button">
+                Send
+            </button>
+
+        </form>
+
+    </main>
+
+    <script type="module" src="/static/js/main.js"></script>
+
+</body>
+
+</html>

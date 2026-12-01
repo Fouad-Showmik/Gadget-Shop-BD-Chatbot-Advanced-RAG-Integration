@@ -1,0 +1,354 @@
+{
+  "corpus_name": "Gadget Shop Synthetic Policy Corpus",
+  "created": "2026-11-30",
+  "purpose": "Testing PDF parsing, heading-aware extraction, and structural chunking.",
+  "structure": {
+    "document_control_fields": [
+      "Document ID",
+      "Version",
+      "Effective date",
+      "Document owner",
+      "Review cycle",
+      "Applies to",
+      "Document status"
+    ],
+    "heading_levels": {
+      "level_1": "Numbered uppercase section headings 1 through 12",
+      "level_2": "Numbered clause headings such as 5.1 or 6.3"
+    },
+    "cross_document_links": "Related-documents section in each PDF",
+    "pdf_navigation": "PDF outline bookmarks are included for section and subsection headings"
+  },
+  "documents": [
+    {
+      "document_id": "GS-POL-001",
+      "title": "Damage and Defective Product Policy",
+      "filename": "01_damage_and_defective_product_policy.pdf",
+      "summary": "Rules for reporting, inspecting, and resolving products that arrive damaged or develop a suspected defect shortly after delivery.",
+      "pages": 4,
+      "sha256": "1441eebc25b3dd41ea4045dfaff94a314ec23c5aebf39bd15e98666b33275871",
+      "top_level_sections": [
+        "1. PURPOSE",
+        "2. SCOPE",
+        "3. DEFINITIONS",
+        "4. POLICY PRINCIPLES",
+        "5. ELIGIBILITY AND PRODUCT-SPECIFIC RULES",
+        "6. PROCEDURE",
+        "7. SERVICE LEVELS AND DECISION OUTCOMES",
+        "8. ROLES AND RESPONSIBILITIES",
+        "9. RECORDS, PRIVACY AND AUDIT",
+        "10. EXCEPTIONS AND ESCALATION",
+        "11. RELATED DOCUMENTS",
+        "12. REVISION HISTORY"
+      ]
+    },
+    {
+      "document_id": "GS-POL-002",
+      "title": "Returns and Refunds Policy",
+      "filename": "02_returns_and_refunds_policy.pdf",
+      "summary": "Customer-facing process for requesting a return, eligibility checks, inspection, refund approval, and payment reversal.",
+      "pages": 4,
+      "sha256": "dd5ae6d98cbc59373bb46c747efc53f31f3d798615dd5ac2a78f375258860312",
+      "top_level_sections": [
+        "1. PURPOSE",
+        "2. SCOPE",
+        "3. DEFINITIONS",
+        "4. POLICY PRINCIPLES",
+        "5. ELIGIBILITY AND PRODUCT-SPECIFIC RULES",
+        "6. PROCEDURE",
+        "7. SERVICE LEVELS AND DECISION OUTCOMES",
+        "8. ROLES AND RESPONSIBILITIES",
+        "9. RECORDS, PRIVACY AND AUDIT",
+        "10. EXCEPTIONS AND ESCALATION",
+        "11. RELATED DOCUMENTS",
+        "12. REVISION HISTORY"
+      ]
+    },
+    {
+      "document_id": "GS-POL-003",
+      "title": "Exchange and Replacement Policy",
+      "filename": "03_exchange_and_replacement_policy.pdf",
+      "summary": "Rules for exchanging an eligible item or replacing a verified faulty, damaged, or incorrectly supplied product.",
+      "pages": 4,
+      "sha256": "acb462c1dce887fac11c4753e804e5885621a4365430920fedbe0a5d8754ee52",
+      "top_level_sections": [
+        "1. PURPOSE",
+        "2. SCOPE",
+        "3. DEFINITIONS",
+        "4. POLICY PRINCIPLES",
+        "5. ELIGIBILITY AND PRODUCT-SPECIFIC RULES",
+        "6. PROCEDURE",
+        "7. SERVICE LEVELS AND DECISION OUTCOMES",
+        "8. ROLES AND RESPONSIBILITIES",
+        "9. RECORDS, PRIVACY AND AUDIT",
+        "10. EXCEPTIONS AND ESCALATION",
+        "11. RELATED DOCUMENTS",
+        "12. REVISION HISTORY"
+      ]
+    },
+    {
+      "document_id": "GS-POL-004",
+      "title": "Warranty and Service Policy",
+      "filename": "04_warranty_and_service_policy.pdf",
+      "summary": "Explains warranty coverage, exclusions, service assessment, manufacturer referrals, and warranty claim records.",
+      "pages": 4,
+      "sha256": "a020e18a280e8b9a8212bc5add17ce89c30a9ccd840a374de15018884b9f2a53",
+      "top_level_sections": [
+        "1. PURPOSE",
+        "2. SCOPE",
+        "3. DEFINITIONS",
+        "4. POLICY PRINCIPLES",
+        "5. ELIGIBILITY AND PRODUCT-SPECIFIC RULES",
+        "6. PROCEDURE",
+        "7. SERVICE LEVELS AND DECISION OUTCOMES",
+        "8. ROLES AND RESPONSIBILITIES",
+        "9. RECORDS, PRIVACY AND AUDIT",
+        "10. EXCEPTIONS AND ESCALATION",
+        "11. RELATED DOCUMENTS",
+        "12. REVISION HISTORY"
+      ]
+    },
+    {
+      "document_id": "GS-POL-005",
+      "title": "Smartphones: Return, Damage and Warranty Rules",
+      "filename": "05_smartphones_return_damage_warranty_rules.pdf",
+      "summary": "Device-specific rules covering phone activation, IMEI checks, screen and liquid damage, battery safety, returns, and warranty handling.",
+      "pages": 4,
+      "sha256": "8318431ce9f1e0a32e7648eea737c715d7821bf011c01b26200ffde1ea239876",
+      "top_level_sections": [
+        "1. PURPOSE",
+        "2. SCOPE",
+        "3. DEFINITIONS",
+        "4. POLICY PRINCIPLES",
+        "5. ELIGIBILITY AND PRODUCT-SPECIFIC RULES",
+        "6. PROCEDURE",
+        "7. SERVICE LEVELS AND DECISION OUTCOMES",
+        "8. ROLES AND RESPONSIBILITIES",
+        "9. RECORDS, PRIVACY AND AUDIT",
+        "10. EXCEPTIONS AND ESCALATION",
+        "11. RELATED DOCUMENTS",
+        "12. REVISION HISTORY"
+      ]
+    },
+    {
+      "document_id": "GS-POL-006",
+      "title": "Laptops and Tablets: Return, Damage and Warranty Rules",
+      "filename": "06_laptops_tablets_return_damage_warranty_rules.pdf",
+      "summary": "Device-specific criteria for laptop and tablet displays, batteries, ports, keyboards, software setup, and return preparation.",
+      "pages": 4,
+      "sha256": "6f67b479ba360a7dc5bdae82cd0e766eaed48f3fbba95663e88b43e87c2d7e17",
+      "top_level_sections": [
+        "1. PURPOSE",
+        "2. SCOPE",
+        "3. DEFINITIONS",
+        "4. POLICY PRINCIPLES",
+        "5. ELIGIBILITY AND PRODUCT-SPECIFIC RULES",
+        "6. PROCEDURE",
+        "7. SERVICE LEVELS AND DECISION OUTCOMES",
+        "8. ROLES AND RESPONSIBILITIES",
+        "9. RECORDS, PRIVACY AND AUDIT",
+        "10. EXCEPTIONS AND ESCALATION",
+        "11. RELATED DOCUMENTS",
+        "12. REVISION HISTORY"
+      ]
+    },
+    {
+      "document_id": "GS-POL-007",
+      "title": "Audio Devices and Wearables: Return and Damage Rules",
+      "filename": "07_audio_wearables_return_damage_rules.pdf",
+      "summary": "Return and fault handling for earbuds, headphones, speakers, smartwatches, fitness bands, and related charging accessories.",
+      "pages": 4,
+      "sha256": "e21d4668db21159a7d6d68ceee7c56d9199d95e20a6f2ac61ef7e38df7bda741",
+      "top_level_sections": [
+        "1. PURPOSE",
+        "2. SCOPE",
+        "3. DEFINITIONS",
+        "4. POLICY PRINCIPLES",
+        "5. ELIGIBILITY AND PRODUCT-SPECIFIC RULES",
+        "6. PROCEDURE",
+        "7. SERVICE LEVELS AND DECISION OUTCOMES",
+        "8. ROLES AND RESPONSIBILITIES",
+        "9. RECORDS, PRIVACY AND AUDIT",
+        "10. EXCEPTIONS AND ESCALATION",
+        "11. RELATED DOCUMENTS",
+        "12. REVISION HISTORY"
+      ]
+    },
+    {
+      "document_id": "GS-POL-008",
+      "title": "Accessories and Peripherals: Return and Damage Rules",
+      "filename": "08_accessories_peripherals_return_damage_rules.pdf",
+      "summary": "Rules for chargers, cables, cases, keyboards, mice, adapters, storage devices, hubs, and other computer or phone accessories.",
+      "pages": 4,
+      "sha256": "0d9aeea27e807d9686ac1c74e3f2cbf95a2f0669fb196de875f8ad4040262825",
+      "top_level_sections": [
+        "1. PURPOSE",
+        "2. SCOPE",
+        "3. DEFINITIONS",
+        "4. POLICY PRINCIPLES",
+        "5. ELIGIBILITY AND PRODUCT-SPECIFIC RULES",
+        "6. PROCEDURE",
+        "7. SERVICE LEVELS AND DECISION OUTCOMES",
+        "8. ROLES AND RESPONSIBILITIES",
+        "9. RECORDS, PRIVACY AND AUDIT",
+        "10. EXCEPTIONS AND ESCALATION",
+        "11. RELATED DOCUMENTS",
+        "12. REVISION HISTORY"
+      ]
+    },
+    {
+      "document_id": "GS-POL-009",
+      "title": "Gaming Consoles and Controllers: Return and Damage Rules",
+      "filename": "09_gaming_consoles_controllers_return_damage_rules.pdf",
+      "summary": "Rules for consoles, controllers, headsets, physical games, digital codes, storage, and account-related return preparation.",
+      "pages": 4,
+      "sha256": "0347023af6b79fa1c207931cc6295195992c339cb4d56000ed090a9ce9a29caf",
+      "top_level_sections": [
+        "1. PURPOSE",
+        "2. SCOPE",
+        "3. DEFINITIONS",
+        "4. POLICY PRINCIPLES",
+        "5. ELIGIBILITY AND PRODUCT-SPECIFIC RULES",
+        "6. PROCEDURE",
+        "7. SERVICE LEVELS AND DECISION OUTCOMES",
+        "8. ROLES AND RESPONSIBILITIES",
+        "9. RECORDS, PRIVACY AND AUDIT",
+        "10. EXCEPTIONS AND ESCALATION",
+        "11. RELATED DOCUMENTS",
+        "12. REVISION HISTORY"
+      ]
+    },
+    {
+      "document_id": "GS-POL-010",
+      "title": "Delivery, Shipping and Transit Damage Policy",
+      "filename": "10_delivery_shipping_transit_damage_policy.pdf",
+      "summary": "Order dispatch, packaging standards, delivery evidence, failed delivery, missing parcel, and damage in transit.",
+      "pages": 4,
+      "sha256": "b95dcc9e6178bb4192cb68f8aa284bc312fdb03c6fab50dca043df0fa7ddfbe7",
+      "top_level_sections": [
+        "1. PURPOSE",
+        "2. SCOPE",
+        "3. DEFINITIONS",
+        "4. POLICY PRINCIPLES",
+        "5. ELIGIBILITY AND PRODUCT-SPECIFIC RULES",
+        "6. PROCEDURE",
+        "7. SERVICE LEVELS AND DECISION OUTCOMES",
+        "8. ROLES AND RESPONSIBILITIES",
+        "9. RECORDS, PRIVACY AND AUDIT",
+        "10. EXCEPTIONS AND ESCALATION",
+        "11. RELATED DOCUMENTS",
+        "12. REVISION HISTORY"
+      ]
+    },
+    {
+      "document_id": "GS-POL-011",
+      "title": "Order Cancellation and Change Policy",
+      "filename": "11_order_cancellation_and_change_policy.pdf",
+      "summary": "Rules for cancelling orders, editing delivery details, changing products, and handling cancellation after dispatch.",
+      "pages": 4,
+      "sha256": "b2291b17349e97db34b5fd24540e86721f87dd393890a8b64adf2831b8166825",
+      "top_level_sections": [
+        "1. PURPOSE",
+        "2. SCOPE",
+        "3. DEFINITIONS",
+        "4. POLICY PRINCIPLES",
+        "5. ELIGIBILITY AND PRODUCT-SPECIFIC RULES",
+        "6. PROCEDURE",
+        "7. SERVICE LEVELS AND DECISION OUTCOMES",
+        "8. ROLES AND RESPONSIBILITIES",
+        "9. RECORDS, PRIVACY AND AUDIT",
+        "10. EXCEPTIONS AND ESCALATION",
+        "11. RELATED DOCUMENTS",
+        "12. REVISION HISTORY"
+      ]
+    },
+    {
+      "document_id": "GS-POL-012",
+      "title": "Repair, Inspection and Service Center Procedure",
+      "filename": "12_repair_inspection_service_center_procedure.pdf",
+      "summary": "Operational procedure for service intake, diagnostics, estimates, repair authorization, quality checks, and product handback.",
+      "pages": 4,
+      "sha256": "0e29b31cb229eed5d3255c322753eb22b049c7f2330db43b5b95eda78185393e",
+      "top_level_sections": [
+        "1. PURPOSE",
+        "2. SCOPE",
+        "3. DEFINITIONS",
+        "4. POLICY PRINCIPLES",
+        "5. ELIGIBILITY AND PRODUCT-SPECIFIC RULES",
+        "6. PROCEDURE",
+        "7. SERVICE LEVELS AND DECISION OUTCOMES",
+        "8. ROLES AND RESPONSIBILITIES",
+        "9. RECORDS, PRIVACY AND AUDIT",
+        "10. EXCEPTIONS AND ESCALATION",
+        "11. RELATED DOCUMENTS",
+        "12. REVISION HISTORY"
+      ]
+    },
+    {
+      "document_id": "GS-POL-013",
+      "title": "Refund Processing and Payment Reversal Standard",
+      "filename": "13_refund_processing_payment_reversal_standard.pdf",
+      "summary": "Finance controls for approving, submitting, reconciling, and communicating refunds across cards, mobile financial services, bank transfers, and cash sales.",
+      "pages": 4,
+      "sha256": "d163db3ba7e39ada45038de9024fd5f583d92d15afda9abbb50c60d998e56475",
+      "top_level_sections": [
+        "1. PURPOSE",
+        "2. SCOPE",
+        "3. DEFINITIONS",
+        "4. POLICY PRINCIPLES",
+        "5. ELIGIBILITY AND PRODUCT-SPECIFIC RULES",
+        "6. PROCEDURE",
+        "7. SERVICE LEVELS AND DECISION OUTCOMES",
+        "8. ROLES AND RESPONSIBILITIES",
+        "9. RECORDS, PRIVACY AND AUDIT",
+        "10. EXCEPTIONS AND ESCALATION",
+        "11. RELATED DOCUMENTS",
+        "12. REVISION HISTORY"
+      ]
+    },
+    {
+      "document_id": "GS-POL-014",
+      "title": "Customer Complaint and Escalation Policy",
+      "filename": "14_customer_complaint_escalation_policy.pdf",
+      "summary": "Complaint intake, acknowledgement, investigation, escalation levels, root-cause analysis, and final customer communication.",
+      "pages": 4,
+      "sha256": "ccb81679e27b2d984cae8e028a57a6ec60c7a52bddda522aeef25e0b2c5b5b01",
+      "top_level_sections": [
+        "1. PURPOSE",
+        "2. SCOPE",
+        "3. DEFINITIONS",
+        "4. POLICY PRINCIPLES",
+        "5. ELIGIBILITY AND PRODUCT-SPECIFIC RULES",
+        "6. PROCEDURE",
+        "7. SERVICE LEVELS AND DECISION OUTCOMES",
+        "8. ROLES AND RESPONSIBILITIES",
+        "9. RECORDS, PRIVACY AND AUDIT",
+        "10. EXCEPTIONS AND ESCALATION",
+        "11. RELATED DOCUMENTS",
+        "12. REVISION HISTORY"
+      ]
+    },
+    {
+      "document_id": "GS-POL-015",
+      "title": "Data Privacy and Secure Device Return Procedure",
+      "filename": "15_data_privacy_secure_device_return_procedure.pdf",
+      "summary": "Privacy, account security, data minimization, chain of custody, device reset consent, and secure handling of customer devices.",
+      "pages": 4,
+      "sha256": "f75037759bd7a90d90630d748fbd0f9e505661252f2009227c2c99c679bf6d33",
+      "top_level_sections": [
+        "1. PURPOSE",
+        "2. SCOPE",
+        "3. DEFINITIONS",
+        "4. POLICY PRINCIPLES",
+        "5. ELIGIBILITY AND PRODUCT-SPECIFIC RULES",
+        "6. PROCEDURE",
+        "7. SERVICE LEVELS AND DECISION OUTCOMES",
+        "8. ROLES AND RESPONSIBILITIES",
+        "9. RECORDS, PRIVACY AND AUDIT",
+        "10. EXCEPTIONS AND ESCALATION",
+        "11. RELATED DOCUMENTS",
+        "12. REVISION HISTORY"
+      ]
+    }
+  ]
+}
