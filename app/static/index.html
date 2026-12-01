@@ -2,65 +2,72 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Gadget Shop BD</title>
-
+    <title>Gadget Shop BD · Support</title>
+    <link rel="icon" type="image/svg+xml" href="/static/assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/css/styles.css">
-
 </head>
 
 <body>
 
+    <div class="backdrop" aria-hidden="true"></div>
+
     <main class="chat-container">
 
         <header class="chat-header">
-
-            <div>
-                <h1>Gadget Shop BD</h1>
-
-                <p>AI Customer Support Assistant</p>
+            <div class="brand">
+                <div class="brand-logo">
+                    <img src="/static/assets/logo.svg" alt="Gadget Shop BD" width="24" height="24">
+                </div>
+                <div class="brand-text">
+                    <h1>Gadget Shop BD</h1>
+                    <p><span class="status-dot"></span>AI Customer Support Assistant</p>
+                </div>
             </div>
 
-            <button id="new-chat">
-                New Chat
+            <button id="new-chat" type="button" class="btn-ghost">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                </svg>
+                <span>New Chat</span>
             </button>
-
         </header>
 
-        <section id="messages" class="messages">
+        <!-- The welcome message is rendered from the template below by main.js -->
+        <section id="messages" class="messages" aria-live="polite"></section>
 
-            <div class="message bot">
-
-                Welcome to Gadget Shop BD!
-
-                Ask me about our product policies,
-                returns, exchanges and warranty procedures.
-
-            </div>
-
-        </section>
+        <div id="suggestions" class="suggestions">
+            <button type="button" class="chip" data-prompt="What is your return policy?">Return policy</button>
+            <button type="button" class="chip" data-prompt="How do I exchange a product?">Exchange a product</button>
+            <button type="button" class="chip" data-prompt="How does the warranty claim work?">Warranty claims</button>
+        </div>
 
         <section id="sources" class="sources"></section>
 
-        <form id="chat-form">
-
-            <input id="message-input" type="text" maxlength="2000" placeholder="Ask your question..." autocomplete="off"
-                required>
-
-            <button id="send-button">
-                Send
-            </button>
-
+        <form id="chat-form" autocomplete="off">
+            <div class="input-wrap">
+                <input id="message-input" type="text" maxlength="2000" placeholder="Ask your question..."
+                    autocomplete="off" required>
+                <button id="send-button" type="submit" aria-label="Send message">
+                    <span class="send-label">Send</span>
+                    <svg class="send-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                    </svg>
+                </button>
+            </div>
+            <p class="disclaimer">AI answers are based on our policy documents. Please verify important details with
+                our team.</p>
         </form>
 
     </main>
 
     <script type="module" src="/static/js/main.js"></script>
-
 </body>
 
 </html>

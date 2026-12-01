@@ -1,15 +1,13 @@
 const form = document.getElementById("chat-form");
-
 const input = document.getElementById("message-input");
-
 const messages = document.getElementById("messages");
-
 const sendButton = document.getElementById("send-button");
-
 const newChatButton = document.getElementById("new-chat");
-
 const sourcesElement = document.getElementById("sources");
-
+const suggestionsElement = document.getElementById("suggestions");
+const WELCOME_MESSAGE =
+    "Welcome to Gadget Shop BD! \n" +
+    "Ask me about our returns, exchanges and warranty policies.";
 
 let isSending = false;
 
@@ -29,19 +27,57 @@ async function initializeSession() {
 }
 
 
+// Bot rows get an avatar image; user rows are just the bubble.
+// Returns the message bubble, so the rest of the logic is unchanged.
 function createMessage(role, text = "") {
 
+    const row = document.createElement("div");
+    row.className = `row ${role}`;
+
+    if (role === "bot") {
+
+        const avatar = document.createElement("div");
+        avatar.className = "avatar bot-avatar";
+        avatar.setAttribute("aria-hidden", "true");
+
+        const icon = document.createElement("img");
+        icon.src = "/static/assets/bot-avatar.svg";
+        icon.alt = "";
+
+        avatar.appendChild(icon);
+        row.appendChild(avatar);
+    }
+
     const element = document.createElement("div");
-
     element.className = `message ${role}`;
-
     element.textContent = text;
 
-    messages.appendChild(element);
+    row.appendChild(element);
+    messages.appendChild(row);
 
     messages.scrollTop = messages.scrollHeight;
 
     return element;
+}
+
+
+function showWelcome() {
+
+    createMessage("bot", WELCOME_MESSAGE);
+}
+
+
+function showTyping(bubble) {
+
+    bubble.classList.add("typing");
+    bubble.innerHTML = "<span></span><span></span><span></span>";
+}
+
+
+function hideTyping(bubble) {
+
+    bubble.classList.remove("typing");
+    bubble.textContent = "";
 }
 
 
@@ -53,7 +89,7 @@ function setSending(value) {
 
     input.disabled = value;
 
-    sendButton.textContent = value
+    sendButton.querySelector(".send-label").textContent = value
         ? "Sending..."
         : "Send";
 }
@@ -124,13 +160,18 @@ async function processSSE(response, assistantBubble) {
 
         if (eventName === "delta") {
 
+            // Keep the three dots until the first text actually arrives.
+            if (assistantBubble.classList.contains("typing")) {
+
+                hideTyping(assistantBubble);
+            }
+
             assistantBubble.textContent += data.text;
 
             messages.scrollTop = messages.scrollHeight;
         }
 
         // if (eventName === "sources") {
-
         //     displaySources(data);
         // }
 
@@ -166,14 +207,9 @@ async function processSSE(response, assistantBubble) {
             (boundary = buffer.indexOf("\n\n")) !== -1
         ) {
 
-            const frame = buffer.slice(
-                0,
-                boundary
-            );
+            const frame = buffer.slice(0, boundary);
 
-            buffer = buffer.slice(
-                boundary + 2
-            );
+            buffer = buffer.slice(boundary + 2);
 
             await processFrame(frame);
         }
@@ -201,53 +237,36 @@ async function sendMessage(message) {
 
     sourcesElement.replaceChildren();
 
+    suggestionsElement.classList.add("hidden");
+
     createMessage("user", message);
 
-    const assistantBubble = createMessage(
-        "bot",
-        "Thinking..."
+    const assistantBubble = createMessage("bot");
+
+    showTyping(assistantBubble);
+
+    const request = () => fetch(
+        "/api/chat/stream",
+        {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message })
+        }
     );
 
     try {
 
-        let response = await fetch(
-            "/api/chat/stream",
-            {
-                method: "POST",
-
-                credentials: "same-origin",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-                    message
-                })
-            }
-        );
+        let response = await request();
 
         // Refresh session if it expired.
         if (response.status === 401) {
 
             await initializeSession();
 
-            response = await fetch(
-                "/api/chat/stream",
-                {
-                    method: "POST",
-
-                    credentials: "same-origin",
-
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-
-                    body: JSON.stringify({
-                        message
-                    })
-                }
-            );
+            response = await request();
         }
 
         if (!response.ok) {
@@ -261,8 +280,7 @@ async function sendMessage(message) {
             );
         }
 
-        assistantBubble.textContent = "";
-
+        // Dots stay visible; processSSE removes them on the first delta.
         await processSSE(
             response,
             assistantBubble
@@ -297,6 +315,16 @@ form.addEventListener("submit", async event => {
 });
 
 
+suggestionsElement.addEventListener("click", event => {
+
+    const chip = event.target.closest(".chip");
+
+    if (!chip || isSending) return;
+
+    sendMessage(chip.dataset.prompt);
+});
+
+
 newChatButton.addEventListener("click", async () => {
 
     if (isSending) return;
@@ -320,10 +348,9 @@ newChatButton.addEventListener("click", async () => {
 
         sourcesElement.replaceChildren();
 
-        createMessage(
-            "bot",
-            "Welcome back! What would you like to know?"
-        );
+        suggestionsElement.classList.remove("hidden");
+
+        showWelcome();
 
     } catch (error) {
 
@@ -331,5 +358,7 @@ newChatButton.addEventListener("click", async () => {
     }
 });
 
+
+showWelcome();
 
 initializeSession().catch(console.error);
