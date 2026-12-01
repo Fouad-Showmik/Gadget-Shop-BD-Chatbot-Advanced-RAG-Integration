@@ -3,7 +3,7 @@ import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Response
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -60,3 +60,9 @@ def homepage():
 def health():
 
     return {"status": "healthy", "application": "Gadget Shop BD"}
+
+
+@app.head("/health", include_in_schema=False)
+def health_head():
+
+    return Response(status_code=200)
